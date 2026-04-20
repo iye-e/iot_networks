@@ -1,0 +1,8 @@
+#source .venv/bin/activate  #가상환경 활성화 코드 (터미널)
+
+#명령어
+#branch 생성 : git branch test(이런형태로)
+#branch 이동 : git checkout [브랜치 이름]
+#branch 생성과 이동 : git checkout -b [브랜치 이름]
+#branch 삭제 : git branch -d [브랜치 이름]
+#branch 조회 : git branch
