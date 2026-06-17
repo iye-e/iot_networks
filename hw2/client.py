@@ -1,23 +1,24 @@
 import socket
+import struct
 
 sock = socket.socket(socket.AF_INET,
                      socket.SOCK_STREAM)
 
-sock.connect(('localhost',9000))
+addr = ('localhost', 9000)
 
-print("TCP 계산기")
+sock.connect(addr)
 
-while True:
+# 이름 전송
+name = "이예원"
 
-    expression = input("계산식 입력(q 종료) : ")
+sock.send(name.encode())
 
-    sock.send(expression.encode())
+# 학번 수신
+data = sock.recv(4)
 
-    if expression == 'q':
-        break
+# 엔디언 변환
+student_id = struct.unpack('!I', data)[0]
 
-    result = sock.recv(1024)
-
-    print("결과 :", result.decode())
+print("학번 :", student_id)
 
 sock.close()

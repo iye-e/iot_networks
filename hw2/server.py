@@ -1,5 +1,5 @@
 import socket
-import re
+import struct
 
 s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
@@ -7,64 +7,25 @@ s.bind(('localhost', 9000))
 
 s.listen(1)
 
-print("TCP 계산기 서버 실행 중...")
+print("서버 실행 중...")
 
 while True:
 
     client, addr = s.accept()
 
-    print("접속 :", addr)
+    print("Connection from", addr)
 
-    while True:
+    # 이름 받기
+    name = client.recv(1024).decode()
 
-        data = client.recv(1024)
+    print("학생 이름 :", name)
 
-        if not data:
-            break
+    # 학번
+    student_id = 20231287
 
-        expression = data.decode().strip()
+    # 정수 -> 바이트 (네트워크 바이트 순서)
+    data = struct.pack('!I', student_id)
 
-        if expression == 'q':
-            break
+    client.send(data)
 
-        expression = expression.replace(" ", "")
-
-        try:
-
-            result = ""
-
-            if '+' in expression:
-
-                a, b = expression.split('+')
-
-                result = int(a) + int(b)
-
-            elif '-' in expression:
-
-                a, b = expression.split('-')
-
-                result = int(a) - int(b)
-
-            elif '*' in expression:
-
-                a, b = expression.split('*')
-
-                result = int(a) * int(b)
-
-            elif '/' in expression:
-
-                a, b = expression.split('/')
-
-                result = round(int(a) / int(b), 1)
-
-            else:
-
-                result = "잘못된 식"
-
-            client.send(str(result).encode())
-
-        except Exception:
-
-            client.send("오류".encode())
-
-    client.close()  
+    client.close()
